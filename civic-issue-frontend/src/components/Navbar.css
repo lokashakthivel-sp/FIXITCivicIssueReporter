@@ -1,0 +1,26 @@
+nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  background-color: rgb(101, 16, 205);
+  width: 100%;
+  justify-content: flex-end;
+  p {
+    margin: 0 auto 0 1rem;
+    font-size: larger;
+    font-weight: bold;
+  }
+  button {
+    background: none;
+    margin: 1rem 0.2rem;
+    transition: all 0.3s;
+    font-size: min(1rem, 5vw);
+    width: 10%;
+    &:hover {
+      color: black;
+      background-color: rgb(193, 185, 200);
+    }
+  }
+}
