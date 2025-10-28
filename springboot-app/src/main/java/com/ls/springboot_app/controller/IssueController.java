@@ -22,7 +22,8 @@ public class IssueController {
     @PostMapping
     public Issue createIssue(@RequestBody Map<String, Object> payload) {
         User user = sessionService.getLoggedInUser();
-        if(user == null) throw new RuntimeException("Login required");
+        if (user == null)
+            throw new RuntimeException("Login required");
 
         String title = (String) payload.get("title");
         String description = (String) payload.get("description");
@@ -45,7 +46,8 @@ public class IssueController {
     @GetMapping("/user")
     public List<Issue> getUserIssues() {
         User user = sessionService.getLoggedInUser();
-        if(user == null) throw new RuntimeException("Login required");
+        if (user == null)
+            throw new RuntimeException("Login required");
         Long userId = user.getId();
         return service.getByUser(userId);
     }
@@ -53,9 +55,10 @@ public class IssueController {
     @PostMapping("/{id}/status")
     public Issue changeStatus(@PathVariable Long id, @RequestParam Status status) {
         User user = sessionService.getLoggedInUser();
-        if(user == null) throw new RuntimeException("Login required");
-        if(user.getRole() != Role.ADMIN) throw new RuntimeException("Admin access required");
+        if (user == null)
+            throw new RuntimeException("Login required");
+        if (user.getRole() != Role.ADMIN)
+            throw new RuntimeException("Admin access required");
         return service.updateStatus(id, status);
     }
 }
-
