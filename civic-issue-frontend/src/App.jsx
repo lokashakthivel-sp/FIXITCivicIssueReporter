@@ -50,7 +50,7 @@ function App() {
     <div>
       <Navbar setPage={setPage} loggedInUser={loggedInUser} />
       <main>{content}</main>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

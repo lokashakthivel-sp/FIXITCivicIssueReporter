@@ -15,33 +15,39 @@ export default function IssueList({ role }) {
     fetchAll();
   }, []);
 
+  let tableStyle = {};
+  if (role == "ADMIN") tableStyle = { "padding-top": "40rem" };
+  else tableStyle = { "padding-top": "0px" };
+
   return (
-    <div>
+    <div className="iTable" style={tableStyle}>
       {role === "ADMIN" ? <h2>All Issues</h2> : <h2>My Issues</h2>}
 
       <table border="5">
         <thead>
           <tr>
+            <th>S.No</th>
             <th>ID</th>
             <th>Title</th>
             <th>Description</th>
             <th>Location</th>
             <th>Status</th>
             <th>User</th>
-            <th>Change Status</th>
+            {role == "ADMIN" ? <th>Change Status</th> : <></>}
           </tr>
         </thead>
         <tbody>
-          {issues.map((issue) => (
+          {issues.map((issue, index) => (
             <tr key={issue.id}>
+              <td>{index + 1}</td>
               <td>{issue.id}</td>
               <td>{issue.title}</td>
               <td>{issue.description}</td>
               <td>{issue.location}</td>
               <td>{issue.status}</td>
               <td>{issue.user?.username}</td>
-              <td>
-                {role === "ADMIN" ? (
+              {role === "ADMIN" ? (
+                <td>
                   <select
                     value={issue.status}
                     onChange={(e) =>
@@ -54,10 +60,10 @@ export default function IssueList({ role }) {
                     <option value="IN_PROGRESS">IN_PROGRESS</option>
                     <option value="RESOLVED">RESOLVED</option>
                   </select>
-                ) : (
-                  issue.status
-                )}
-              </td>
+                </td>
+              ) : (
+                <></>
+              )}
             </tr>
           ))}
         </tbody>

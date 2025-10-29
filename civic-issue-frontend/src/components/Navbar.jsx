@@ -2,6 +2,7 @@ import React from "react";
 import "./Navbar.css";
 
 export default function Navbar({ setPage, loggedInUser }) {
+  console.log("Udeer" + loggedInUser);
   return (
     <nav>
       <p>FIXIT - Civic Issue Reporter</p>

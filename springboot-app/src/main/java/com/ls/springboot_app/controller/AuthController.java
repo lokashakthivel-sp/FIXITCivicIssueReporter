@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
+@CrossOrigin(origins="http://localhost:5173")
 @RequiredArgsConstructor
 public class AuthController {
     private final UserService service;
@@ -23,6 +24,7 @@ public class AuthController {
         return service.findByUsername(user.getUsername())
                 .filter(u -> u.getPassword().equals(user.getPassword()))
                 .map(u -> {
+                    System.out.println("u"+u);
                     sessionService.setLoggedInUser(u);
                     return u.getRole() + " login successful";
                 })

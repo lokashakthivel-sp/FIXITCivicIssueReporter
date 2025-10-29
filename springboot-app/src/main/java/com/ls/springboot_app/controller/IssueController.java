@@ -1,16 +1,20 @@
 package com.ls.springboot_app.controller;
 
-import com.ls.springboot_app.entity.*;
-import com.ls.springboot_app.service.*;
+import com.ls.springboot_app.entity.Issue;
+import com.ls.springboot_app.entity.Role;
+import com.ls.springboot_app.entity.Status;
+import com.ls.springboot_app.entity.User;
+import com.ls.springboot_app.service.IssueService;
+import com.ls.springboot_app.service.SessionService;
+import com.ls.springboot_app.service.UserService;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
 
-@Slf4j
 @RestController
+@CrossOrigin(origins="http://localhost:5173")
 @RequestMapping("/issues")
 @RequiredArgsConstructor
 public class IssueController {

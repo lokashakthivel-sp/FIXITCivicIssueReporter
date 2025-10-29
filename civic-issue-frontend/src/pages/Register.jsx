@@ -9,7 +9,7 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const user = await register({ username, password, role });
-    alert("Registered: " + user.username + "Login with new credentials");
+    alert("Registered: " + user.username + ". Login with new credentials");
     setUsername("");
     setPassword("");
   };
